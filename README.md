@@ -14,9 +14,34 @@ Backend developer working with TypeScript, Node.js and NestJS.
 
 ## Projects
 
-| Project | What it shows |
-|---|---|
-| [questionnaire-answering-service](https://github.com/Monakairine/questionnaire-answering-service) | NestJS API and worker that fill Excel questionnaires from a knowledge base. PostgreSQL job queue, BM25 retrieval, Claude for the drafts and code that checks every citation. |
-| [kafka-study](https://github.com/Monakairine/kafka-study) | Event-driven microservices: an Express API publishes to Apache Kafka, and a NestJS service consumes the topic. Schema Registry and Kafka UI run in Docker. |
-| [TwoDipoles](https://github.com/Monakairine/TwoDipoles) | PhD research in physics at UFMG: a numerical study of near-field spatial coherence with the Weyl expansion, Fourier methods, NumPy and SciPy. |
-| [Astromatch](https://github.com/Monakairine/Astromatch) | A React app from 2021 with profile cards and a matches screen. |
+### [questionnaire-answering-service](https://github.com/Monakairine/questionnaire-answering-service)
+
+**A RAG service that answers customer security questionnaires and backs every answer with a verified quote.**
+
+- **Problem:** Companies answer long Excel questionnaires about security and data handling by searching internal docs, one question at a time. An LLM can draft the answers, but it can also make them up.
+- **Solution:** You upload the workbook. A worker retrieves evidence with BM25 from a versioned knowledge base, Claude drafts each answer with quotes, and code checks that every quote really appears in the cited section. An answer without full evidence goes to review instead of being guessed. The result is the completed workbook, an Answer review sheet and a JSON trace.
+- **Engineering:** A PostgreSQL job queue with per-question checkpoints lets a failed job resume where it stopped. 252 tests, including integration tests against PostgreSQL, run in CI.
+- **Stack:** TypeScript · NestJS · PostgreSQL · Claude API · BM25 · Docker
+
+### [kafka-study](https://github.com/Monakairine/kafka-study)
+
+**Event-driven microservices with Apache Kafka.**
+
+- **Problem:** An HTTP API should accept a request and answer at once, while the slower work happens somewhere else.
+- **Solution:** An Express service publishes each request to a Kafka topic and returns a request ID. A NestJS microservice subscribes to the topic in its own consumer group. The full Kafka stack (broker, Schema Registry, REST Proxy and Kafka UI) runs in Docker Compose.
+- **Stack:** TypeScript · Node.js · Express · NestJS · Apache Kafka · Docker Compose
+
+### [TwoDipoles](https://github.com/Monakairine/TwoDipoles)
+
+**PhD research in physics at UFMG: reading details below the diffraction limit with near-field light.**
+
+- **Problem:** A conventional optical microscope cannot resolve details smaller than about half the wavelength of light. Many material properties are correlated over much shorter distances, tens of nanometres.
+- **Solution:** A model of the light field above a nanoscale source, split into propagating and evanescent waves with the Weyl expansion and solved numerically. It shows that measuring closer than half a wavelength reveals correlation lengths below the diffraction limit.
+- **Stack:** Python · NumPy · SciPy · Matplotlib · Fourier analysis · Mathematica
+
+### [Astromatch](https://github.com/Monakairine/Astromatch)
+
+**A swipe-style matching app, built in 2021.**
+
+- Like or dislike profile cards, then see your matches. The React front end talks to a REST API through axios.
+- **Stack:** JavaScript · React · styled-components · axios
