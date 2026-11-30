@@ -22,6 +22,7 @@ Backend developer working with TypeScript, Node.js and NestJS.
 - **Solution:** You upload the workbook. A worker retrieves evidence with BM25 from a versioned knowledge base, Claude drafts each answer with quotes, and code checks that every quote really appears in the cited section. An answer without full evidence goes to review instead of being guessed. The result is the completed workbook, an Answer review sheet and a JSON trace.
 - **Engineering:** A PostgreSQL job queue with per-question checkpoints lets a failed job resume where it stopped. 252 tests, including integration tests against PostgreSQL, run in CI.
 - **Stack:** TypeScript · NestJS · PostgreSQL · Claude API · BM25 · Docker
+- **Same problem, other tool:** [questionnaire-answerer-langgraph](https://github.com/Monakairine/questionnaire-answerer-langgraph) is a study of LangGraph. Each question runs as a graph, and an evaluation set of 20 hand-written questions measures answer quality.
 
 ### [kafka-study](https://github.com/Monakairine/kafka-study)
 
